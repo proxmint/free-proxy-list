@@ -1,13 +1,13 @@
 # Free Proxy List — checked every 30 minutes
 
-**1256 live proxies** · 88 countries · updated **2026-12-07 07:26 UTC**
+**1256 live proxies** · 88 countries · updated **2026-12-07 07:56 UTC**
 
 **Browse it live: <https://proxmint.com/free-proxies>** — the same list as a sortable table with country, protocol
 and anonymity filters, a page per country, and a free proxy checker. This repo is its
 raw-file mirror.
 
 Every proxy in this list is re-tested every 30 minutes by a real HTTP
-request *through it* to our own echo endpoint — not pinged, not assumed. Every entry here last passed that test within **5.5 hours** (median 60 minutes).
+request *through it* to our own echo endpoint — not pinged, not assumed. Every entry here last passed that test within **5.5 hours** (median 30 minutes).
 Entries that stop answering are dropped, not left to rot. That is the only thing
 this repo does differently, and it is the whole point: most public lists are
 unvalidated scrapes where the majority of entries are already dead when you
@@ -17,7 +17,7 @@ download them.
 |---|---|
 | Live now | **1256** |
 | Countries | 88 |
-| Median latency | 2493 ms |
+| Median latency | 2548 ms |
 | Re-validated | every 30 minutes |
 
 ## Files
@@ -26,13 +26,13 @@ download them.
 |---|---|---|
 | [`proxies/all.txt`](proxies/all.txt) | 1256 | `protocol://ip:port` |
 | [`proxies/http.txt`](proxies/http.txt) | 717 | `ip:port` |
-| [`proxies/https.txt`](proxies/https.txt) | 47 | `ip:port` |
-| [`proxies/socks4.txt`](proxies/socks4.txt) | 314 | `ip:port` |
-| [`proxies/socks5.txt`](proxies/socks5.txt) | 178 | `ip:port` |
-| [`proxies/elite.txt`](proxies/elite.txt) | 748 | `protocol://ip:port`, no leak found |
+| [`proxies/https.txt`](proxies/https.txt) | 46 | `ip:port` |
+| [`proxies/socks4.txt`](proxies/socks4.txt) | 316 | `ip:port` |
+| [`proxies/socks5.txt`](proxies/socks5.txt) | 177 | `ip:port` |
+| [`proxies/elite.txt`](proxies/elite.txt) | 749 | `protocol://ip:port`, no leak found |
 | [`proxies/all.json`](proxies/all.json) | 1256 | country, anonymity, latency, uptime, score |
 
-Top countries: Switzerland (228) · Indonesia (172) · United States (89) · Brazil (48) · China (46) · Philippines (38) · Mexico (37) · Russia (36) · Colombia (35) · Bangladesh (31)
+Top countries: Switzerland (228) · Indonesia (173) · United States (89) · Brazil (49) · China (44) · Philippines (39) · Mexico (37) · Russia (37) · Colombia (36) · Bangladesh (31)
 
 ## Use it
 
