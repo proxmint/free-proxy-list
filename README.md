@@ -1,13 +1,13 @@
 # Free Proxy List — checked every 30 minutes
 
-**1254 live proxies** · 102 countries · updated **2026-12-11 08:26 UTC**
+**1241 live proxies** · 102 countries · updated **2026-12-11 08:56 UTC**
 
 **Browse it live: <https://proxmint.com/free-proxies>** — the same list as a sortable table with country, protocol
 and anonymity filters, a page per country, and a free proxy checker. This repo is its
 raw-file mirror.
 
 Every proxy in this list is re-tested every 30 minutes by a real HTTP
-request *through it* to our own echo endpoint — not pinged, not assumed. Every entry here last passed that test within **5.5 hours** (median 60 minutes).
+request *through it* to our own echo endpoint — not pinged, not assumed. Every entry here last passed that test within **5.5 hours** (median 30 minutes).
 Entries that stop answering are dropped, not left to rot. That is the only thing
 this repo does differently, and it is the whole point: most public lists are
 unvalidated scrapes where the majority of entries are already dead when you
@@ -15,24 +15,24 @@ download them.
 
 | | |
 |---|---|
-| Live now | **1254** |
+| Live now | **1241** |
 | Countries | 102 |
-| Median latency | 2567 ms |
+| Median latency | 2575 ms |
 | Re-validated | every 30 minutes |
 
 ## Files
 
 | File | Count | Format |
 |---|---|---|
-| [`proxies/all.txt`](proxies/all.txt) | 1254 | `protocol://ip:port` |
-| [`proxies/http.txt`](proxies/http.txt) | 338 | `ip:port` |
-| [`proxies/https.txt`](proxies/https.txt) | 42 | `ip:port` |
-| [`proxies/socks4.txt`](proxies/socks4.txt) | 599 | `ip:port` |
+| [`proxies/all.txt`](proxies/all.txt) | 1241 | `protocol://ip:port` |
+| [`proxies/http.txt`](proxies/http.txt) | 330 | `ip:port` |
+| [`proxies/https.txt`](proxies/https.txt) | 41 | `ip:port` |
+| [`proxies/socks4.txt`](proxies/socks4.txt) | 595 | `ip:port` |
 | [`proxies/socks5.txt`](proxies/socks5.txt) | 275 | `ip:port` |
-| [`proxies/elite.txt`](proxies/elite.txt) | 902 | `protocol://ip:port`, no leak found |
-| [`proxies/all.json`](proxies/all.json) | 1254 | country, anonymity, latency, uptime, score |
+| [`proxies/elite.txt`](proxies/elite.txt) | 896 | `protocol://ip:port`, no leak found |
+| [`proxies/all.json`](proxies/all.json) | 1241 | country, anonymity, latency, uptime, score |
 
-Top countries: Indonesia (154) · United States (113) · Brazil (71) · India (66) · Russia (62) · China (58) · Bangladesh (38) · Colombia (36) · Thailand (33) · Mexico (29)
+Top countries: Indonesia (152) · United States (112) · Brazil (71) · India (66) · Russia (62) · China (58) · Bangladesh (38) · Colombia (35) · Thailand (31) · Mexico (29)
 
 ## Use it
 
@@ -80,10 +80,10 @@ live entries each source contributed. Go star them:
 
 | Source | Live entries now |
 |---|---|
-| [monosans/proxy-list](https://github.com/monosans/proxy-list) | 730 |
+| [monosans/proxy-list](https://github.com/monosans/proxy-list) | 721 |
 | [proxylist.geonode.com](https://proxylist.geonode.com) | 0 |
-| [TheSpeedX/PROXY-List](https://github.com/TheSpeedX/PROXY-List) | 263 |
-| [proxifly/free-proxy-list](https://github.com/proxifly/free-proxy-list) | 261 |
+| [TheSpeedX/PROXY-List](https://github.com/TheSpeedX/PROXY-List) | 262 |
+| [proxifly/free-proxy-list](https://github.com/proxifly/free-proxy-list) | 258 |
 
 ## Fields in `all.json`
 
