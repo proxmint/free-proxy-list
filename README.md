@@ -1,6 +1,6 @@
 # Free Proxy List — checked every 30 minutes
 
-**1260 live proxies** · 105 countries · updated **2026-12-21 18:56 UTC**
+**1260 live proxies** · 105 countries · updated **2026-12-21 19:26 UTC**
 
 **Browse it live: <https://proxmint.com/free-proxies>** — the same list as a sortable table with country, protocol
 and anonymity filters, a page per country, and a free proxy checker. This repo is its
@@ -17,7 +17,7 @@ download them.
 |---|---|
 | Live now | **1260** |
 | Countries | 105 |
-| Median latency | 2916 ms |
+| Median latency | 2735 ms |
 | Re-validated | every 30 minutes |
 
 ## Files
@@ -25,14 +25,14 @@ download them.
 | File | Count | Format |
 |---|---|---|
 | [`proxies/all.txt`](proxies/all.txt) | 1260 | `protocol://ip:port` |
-| [`proxies/http.txt`](proxies/http.txt) | 318 | `ip:port` |
+| [`proxies/http.txt`](proxies/http.txt) | 323 | `ip:port` |
 | [`proxies/https.txt`](proxies/https.txt) | 41 | `ip:port` |
-| [`proxies/socks4.txt`](proxies/socks4.txt) | 576 | `ip:port` |
-| [`proxies/socks5.txt`](proxies/socks5.txt) | 325 | `ip:port` |
-| [`proxies/elite.txt`](proxies/elite.txt) | 927 | `protocol://ip:port`, no leak found |
+| [`proxies/socks4.txt`](proxies/socks4.txt) | 575 | `ip:port` |
+| [`proxies/socks5.txt`](proxies/socks5.txt) | 321 | `ip:port` |
+| [`proxies/elite.txt`](proxies/elite.txt) | 926 | `protocol://ip:port`, no leak found |
 | [`proxies/all.json`](proxies/all.json) | 1260 | country, anonymity, latency, uptime, score |
 
-Top countries: Indonesia (160) · Brazil (71) · United States (67) · Ukraine (59) · India (56) · Russia (50) · Bangladesh (46) · Mexico (45) · Vietnam (35) · Colombia (33)
+Top countries: Indonesia (162) · Brazil (71) · United States (67) · Ukraine (58) · India (56) · Russia (51) · Bangladesh (46) · Mexico (45) · Vietnam (35) · Colombia (32)
 
 ## Use it
 
