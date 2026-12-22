@@ -1,6 +1,6 @@
 # proxmint
 
-Free proxy list for Python, re-checked every 30 minutes, plus proxy rotation for aiohttp and httpx.
+Free proxy list for Python, re-checked every 30 minutes, plus proxy rotation for aiohttp, httpx and HTTPX2.
 The client has no dependencies and needs no API key or signup.
 
 Every proxy the API returns was proven alive by a real request made *through it* within the last half hour,
@@ -10,6 +10,7 @@ not pinged and not assumed. Dead entries are dropped rather than left to rot.
 pip install proxmint              # the client, standard library only
 pip install "proxmint[aiohttp]"   # + rotating-proxy middleware for aiohttp
 pip install "proxmint[httpx]"     # + rotating transports for httpx
+pip install "proxmint[httpx2]"    # + rotating transports for HTTPX2 (Python 3.11+)
 ```
 
 ## Free proxy list
@@ -76,6 +77,19 @@ Same rotation and the same arguments. For SOCKS, `pip install "httpx[socks]"` an
 own `socks5://` URLs.
 
 Retries resend the request body, so a streamed upload can't be retried.
+
+### HTTPX2
+
+The same two transports, built on [HTTPX2](https://github.com/pydantic/httpx2) itself:
+
+```python
+import httpx2
+from proxmint.httpx2 import AsyncRotatingTransport, RotatingTransport
+
+proxies = ["http://user:pass@203.0.113.7:3128", "http://user:pass@203.0.113.8:3128"]
+with httpx2.Client(transport=RotatingTransport(proxies)) as client:
+    print(client.get("https://example.com").status_code)
+```
 
 ## Warning
 

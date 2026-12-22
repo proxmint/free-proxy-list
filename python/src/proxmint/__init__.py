@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 __all__ = ["ProxmintError", "free_proxies", "proxy_url", "proxy_urls"]
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 API = "https://proxmint.com/api/free-proxies"
 MAX_PAGE_SIZE = 200  # the server caps a page here, so larger requests are paged

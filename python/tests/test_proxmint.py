@@ -4,6 +4,7 @@ and retry through the next one."""
 import asyncio
 import io
 import json
+import sys
 import types
 import urllib.error
 import urllib.parse
@@ -65,24 +66,84 @@ def test_https_proxies_are_reached_over_http():
 DEAD, GOOD, AUTH, SLOW = "http://10.0.0.1:1", "http://10.0.0.2:2", "http://10.0.0.3:3", "http://10.0.0.4:4"
 
 
-class FakeTransport(httpx.BaseTransport):
-    def __init__(self, proxy):
-        self.proxy = str(proxy)
+LIBS = [pytest.param(httpx, proxmint.httpx, id="httpx")]
+if sys.version_info >= (3, 11):  # HTTPX2 needs it
+    import httpx2
 
-    def handle_request(self, request):
-        if self.proxy == DEAD:
-            raise httpx.ConnectError("refused", request=request)
-        return httpx.Response(407 if self.proxy == AUTH else 200, text=self.proxy)
+    import proxmint.httpx2
+
+    LIBS.append(pytest.param(httpx2, proxmint.httpx2, id="httpx2"))
 
 
-def test_httpx_drops_failing_proxies_and_retries(monkeypatch):
-    monkeypatch.setattr(proxmint.httpx.httpx, "HTTPTransport", lambda proxy: FakeTransport(proxy))
-    with httpx.Client(transport=proxmint.httpx.RotatingTransport([DEAD, AUTH, GOOD])) as client:
+def fake_transports(monkeypatch, lib):
+    """Replace both of `lib`'s transports with fakes that answer with their proxy; returns the closed ones."""
+    closed = []
+
+    def answer(proxy, request):
+        if proxy == DEAD:
+            raise lib.ConnectError("refused", request=request)
+        return lib.Response(407 if proxy == AUTH else 200, text=proxy)
+
+    class Sync(lib.BaseTransport):
+        def __init__(self, proxy):
+            self.proxy = str(proxy)
+
+        def handle_request(self, request):
+            return answer(self.proxy, request)
+
+        def close(self):
+            closed.append(self.proxy)
+
+    class Async(lib.AsyncBaseTransport):
+        def __init__(self, proxy):
+            self.proxy = str(proxy)
+
+        async def handle_async_request(self, request):
+            return answer(self.proxy, request)
+
+        async def aclose(self):
+            closed.append(self.proxy)
+
+    monkeypatch.setattr(lib, "HTTPTransport", Sync)
+    monkeypatch.setattr(lib, "AsyncHTTPTransport", Async)
+    return closed
+
+
+@pytest.mark.parametrize("lib, ours", LIBS)
+def test_transport_drops_failing_proxies_and_retries(monkeypatch, lib, ours):
+    closed = fake_transports(monkeypatch, lib)
+    with lib.Client(transport=ours.RotatingTransport([DEAD, AUTH, GOOD])) as client:
         assert client.get("http://example.com").text == GOOD  # dead, then 407, then good
         assert client.get("http://example.com").text == GOOD  # only the good one is left
-    with httpx.Client(transport=proxmint.httpx.RotatingTransport([DEAD], tries=2)) as client:
-        with pytest.raises(httpx.ConnectError):
+        assert closed == [DEAD, AUTH]
+    assert closed == [DEAD, AUTH, GOOD]
+    with lib.Client(transport=ours.RotatingTransport([DEAD], tries=2)) as client:
+        with pytest.raises(lib.ConnectError):
             client.get("http://example.com")
+
+
+@pytest.mark.parametrize("lib, ours", LIBS)
+def test_async_transport_drops_failing_proxies_and_retries(monkeypatch, lib, ours):
+    closed = fake_transports(monkeypatch, lib)
+
+    async def run():
+        async with lib.AsyncClient(transport=ours.AsyncRotatingTransport([DEAD, AUTH, GOOD])) as client:
+            assert (await client.get("http://example.com")).text == GOOD
+            assert (await client.get("http://example.com")).text == GOOD
+            assert closed == [DEAD, AUTH]
+        assert closed == [DEAD, AUTH, GOOD]
+        async with lib.AsyncClient(transport=ours.AsyncRotatingTransport([DEAD], tries=2)) as client:
+            with pytest.raises(lib.ConnectError):
+                await client.get("http://example.com")
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("lib, ours", LIBS)
+def test_each_library_gets_its_own_classes(lib, ours):
+    assert issubclass(ours.RotatingTransport, lib.BaseTransport)
+    assert issubclass(ours.AsyncRotatingTransport, lib.AsyncBaseTransport)
+    assert ours.RotatingTransport.__module__ == ours.__name__
 
 
 class FakeRequest:

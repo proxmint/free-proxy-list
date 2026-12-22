@@ -1,13 +1,13 @@
 [project]
 name = "proxmint"
-version = "0.1.1"
-description = "Free proxy list re-checked every 30 minutes, with rotating-proxy middleware for aiohttp and a rotating transport for httpx."
+version = "0.2.0"
+description = "Free proxy list re-checked every 30 minutes, with rotating-proxy middleware for aiohttp and rotating transports for httpx and HTTPX2."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Proxmint", email = "support@proxmint.com" }]
-keywords = ["proxy", "proxies", "free-proxy", "proxy-list", "rotating-proxy", "aiohttp", "httpx", "socks5", "web-scraping"]
+keywords = ["proxy", "proxies", "free-proxy", "proxy-list", "rotating-proxy", "aiohttp", "httpx", "httpx2", "socks5", "web-scraping"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -22,6 +22,7 @@ dependencies = []
 [project.optional-dependencies]
 aiohttp = ["aiohttp>=3.12"]
 httpx = ["httpx>=0.27"]
+httpx2 = ["httpx2>=2; python_version >= '3.11'"]
 
 [project.urls]
 Homepage = "https://proxmint.com/docs/python"
@@ -29,7 +30,7 @@ Repository = "https://github.com/proxmint/free-proxy-list"
 Issues = "https://github.com/proxmint/free-proxy-list/issues"
 
 [dependency-groups]
-test = ["pytest>=8", "aiohttp>=3.12", "httpx>=0.27"]
+test = ["pytest>=8", "aiohttp>=3.12", "httpx>=0.27", "httpx2>=2; python_version >= '3.11'"]
 
 [build-system]
 requires = ["hatchling>=1.27"]
