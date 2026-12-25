@@ -1,6 +1,6 @@
 # Free Proxy List — checked every 30 minutes
 
-**1438 live proxies** · 105 countries · updated **2026-12-25 22:26 UTC**
+**1450 live proxies** · 104 countries · updated **2026-12-25 22:56 UTC**
 
 **Browse it live: <https://proxmint.com/free-proxies>** — the same list as a sortable table with country, protocol
 and anonymity filters, a page per country, and a free proxy checker. This repo is its
@@ -15,24 +15,24 @@ download them.
 
 | | |
 |---|---|
-| Live now | **1438** |
-| Countries | 105 |
-| Median latency | 2600 ms |
+| Live now | **1450** |
+| Countries | 104 |
+| Median latency | 2647 ms |
 | Re-validated | every 30 minutes |
 
 ## Files
 
 | File | Count | Format |
 |---|---|---|
-| [`proxies/all.txt`](proxies/all.txt) | 1438 | `protocol://ip:port` |
-| [`proxies/http.txt`](proxies/http.txt) | 534 | `ip:port` |
+| [`proxies/all.txt`](proxies/all.txt) | 1450 | `protocol://ip:port` |
+| [`proxies/http.txt`](proxies/http.txt) | 548 | `ip:port` |
 | [`proxies/https.txt`](proxies/https.txt) | 33 | `ip:port` |
-| [`proxies/socks4.txt`](proxies/socks4.txt) | 608 | `ip:port` |
-| [`proxies/socks5.txt`](proxies/socks5.txt) | 263 | `ip:port` |
-| [`proxies/elite.txt`](proxies/elite.txt) | 918 | `protocol://ip:port`, no leak found |
-| [`proxies/all.json`](proxies/all.json) | 1438 | country, anonymity, latency, uptime, score |
+| [`proxies/socks4.txt`](proxies/socks4.txt) | 607 | `ip:port` |
+| [`proxies/socks5.txt`](proxies/socks5.txt) | 262 | `ip:port` |
+| [`proxies/elite.txt`](proxies/elite.txt) | 913 | `protocol://ip:port`, no leak found |
+| [`proxies/all.json`](proxies/all.json) | 1450 | country, anonymity, latency, uptime, score |
 
-Top countries: Indonesia (217) · Brazil (77) · United States (67) · Mexico (65) · India (59) · Ukraine (58) · Bangladesh (53) · Colombia (53) · Thailand (46) · Russia (44)
+Top countries: Indonesia (222) · Brazil (76) · United States (68) · Mexico (64) · India (59) · Ukraine (58) · Colombia (53) · Bangladesh (53) · Russia (46) · Thailand (45)
 
 ## Use it
 
@@ -80,10 +80,10 @@ live entries each source contributed. Go star them:
 
 | Source | Live entries now |
 |---|---|
-| [monosans/proxy-list](https://github.com/monosans/proxy-list) | 787 |
+| [monosans/proxy-list](https://github.com/monosans/proxy-list) | 798 |
 | [proxylist.geonode.com](https://proxylist.geonode.com) | 0 |
 | [TheSpeedX/PROXY-List](https://github.com/TheSpeedX/PROXY-List) | 274 |
-| [proxifly/free-proxy-list](https://github.com/proxifly/free-proxy-list) | 377 |
+| [proxifly/free-proxy-list](https://github.com/proxifly/free-proxy-list) | 378 |
 
 ## Fields in `all.json`
 
