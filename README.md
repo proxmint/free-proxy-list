@@ -1,6 +1,6 @@
 # Free Proxy List — checked every 30 minutes
 
-**1273 live proxies** · 98 countries · updated **2026-12-31 02:26 UTC**
+**1274 live proxies** · 98 countries · updated **2026-12-31 02:56 UTC**
 
 **Browse it live: <https://proxmint.com/free-proxies>** — the same list as a sortable table with country, protocol
 and anonymity filters, a page per country, and a free proxy checker. This repo is its
@@ -15,24 +15,24 @@ download them.
 
 | | |
 |---|---|
-| Live now | **1273** |
+| Live now | **1274** |
 | Countries | 98 |
-| Median latency | 2581 ms |
+| Median latency | 2619 ms |
 | Re-validated | every 30 minutes |
 
 ## Files
 
 | File | Count | Format |
 |---|---|---|
-| [`proxies/all.txt`](proxies/all.txt) | 1273 | `protocol://ip:port` |
+| [`proxies/all.txt`](proxies/all.txt) | 1274 | `protocol://ip:port` |
 | [`proxies/http.txt`](proxies/http.txt) | 433 | `ip:port` |
 | [`proxies/https.txt`](proxies/https.txt) | 26 | `ip:port` |
-| [`proxies/socks4.txt`](proxies/socks4.txt) | 648 | `ip:port` |
+| [`proxies/socks4.txt`](proxies/socks4.txt) | 649 | `ip:port` |
 | [`proxies/socks5.txt`](proxies/socks5.txt) | 166 | `ip:port` |
-| [`proxies/elite.txt`](proxies/elite.txt) | 845 | `protocol://ip:port`, no leak found |
-| [`proxies/all.json`](proxies/all.json) | 1273 | country, anonymity, latency, uptime, score |
+| [`proxies/elite.txt`](proxies/elite.txt) | 848 | `protocol://ip:port`, no leak found |
+| [`proxies/all.json`](proxies/all.json) | 1274 | country, anonymity, latency, uptime, score |
 
-Top countries: Indonesia (197) · Brazil (77) · India (77) · Mexico (55) · Ukraine (44) · Vietnam (44) · Russia (44) · Colombia (40) · Thailand (40) · Bangladesh (40)
+Top countries: Indonesia (198) · India (79) · Brazil (78) · Mexico (55) · Vietnam (45) · Russia (44) · Ukraine (43) · Thailand (40) · United States (39) · Bangladesh (39)
 
 ## Use it
 
@@ -80,7 +80,7 @@ live entries each source contributed. Go star them:
 
 | Source | Live entries now |
 |---|---|
-| [monosans/proxy-list](https://github.com/monosans/proxy-list) | 674 |
+| [monosans/proxy-list](https://github.com/monosans/proxy-list) | 675 |
 | [proxylist.geonode.com](https://proxylist.geonode.com) | 0 |
 | [TheSpeedX/PROXY-List](https://github.com/TheSpeedX/PROXY-List) | 241 |
 | [proxifly/free-proxy-list](https://github.com/proxifly/free-proxy-list) | 358 |
